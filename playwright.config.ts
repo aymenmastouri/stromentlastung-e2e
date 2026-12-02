@@ -10,7 +10,8 @@ export default defineConfig({
   timeout: 180_000,
   retries: 0,
   workers: 1,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Die JUnit-Datei liest die Prüfung eines Laufs (Runbook-Schritt E2E, `result`).
+  reporter: [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'reports/junit.xml' }]],
   use: {
     // Das installierte Google Chrome statt eines Playwright-Builds: kein Download nötig.
     channel: 'chrome',
